@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f7f8f5">
+    <meta name="description" content="Plan smarter journeys with TripWeaver AI.">
+
+    <title>TripWeaver AI | Your Journey, Intelligently Planned</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">✦</span>
+            <span>TripWeaver<span class="brand-highlight"> AI</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#planner">Plan a Trip</a>
+            <a href="#how-it-works">How it works</a>
+        </nav>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            AI Planner Online
+        </div>
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+
+            <div class="hero-eyebrow">
+                <span>✧</span>
+                YOUR PERSONAL AI TRAVEL COMPANION
+            </div>
+
+            <h1>
+                The world is yours.
+                <span>Your journey starts here.</span>
+            </h1>
+
+            <p class="hero-description">
+                Turn your travel ideas into thoughtfully planned journeys.
+                Let AI discover flights, hotels and experiences for you.
+            </p>
+
+            <div class="hero-highlights">
+                <span>✈ Smart flight discovery</span>
+                <span>⌂ Hotel recommendations</span>
+                <span>✧ Personalized itineraries</span>
+            </div>
+
+        </section>
+
+
+        <!-- PLANNER SECTION -->
+        <section class="planner-section" id="planner">
+
+            <div class="planner-top">
+                <div>
+                    <span class="section-eyebrow">LET'S PLAN SOMETHING GREAT</span>
+                    <h2>Where would you like to go?</h2>
+                    <p>Tell us about your dream trip. We'll handle the planning.</p>
+                </div>
+
+                <div class="planner-icon">✈</div>
+            </div>
+
+
+            <div class="input-wrapper">
+
+                <label for="userInput">YOUR TRAVEL REQUEST</label>
+
+                <textarea
+                    id="userInput"
+                    placeholder="Example: Plan a 7-day trip to Japan from Bangalore with flights, hotels, sightseeing and a medium budget..."
+                ></textarea>
+
+                <div class="input-footer">
+                    <span>Be as specific as you like. AI will take it from there.</span>
+
+                    <span class="input-hint">✧ AI POWERED</span>
+                </div>
+
+            </div>
+
+
+            <div class="suggestions">
+
+                <span class="suggestion-label">TRY A QUICK IDEA</span>
+
+                <div class="suggestion-list">
+
+                    <button onclick="setPrompt('Plan a complete 7 days Japan trip from Bangalore including flights, hotels and sightseeing.')">
+                        🇯🇵 Japan
+                    </button>
+
+                    <button onclick="setPrompt('Plan a 5 days Dubai trip from Bangalore with flights, hotels and a budget estimate.')">
+                        🌆 Dubai
+                    </button>
+
+                    <button onclick="setPrompt('Plan a 7 days Thailand trip from Bangalore with budget hotels and sightseeing.')">
+                        🏝 Thailand
+                    </button>
+
+                    <button onclick="setPrompt('Give me global flight information.')">
+                        🌍 Global Flights
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="planner-action">
+
+                <div class="privacy-note">
+                    <span>✦</span>
+                    Powered by intelligent AI agents
+                </div>
+
+                <button id="sendBtn" onclick="sendMessage()">
+
+                    <span id="btnText">
+                        Generate My Trip <span>→</span>
+                    </span>
+
+                    <span id="btnLoader" class="loader hidden"></span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="workflow-section" id="how-it-works">
+
+            <div class="workflow-heading">
+                <span class="section-eyebrow">BEHIND YOUR JOURNEY</span>
+                <h2>One request. Multiple AI agents.</h2>
+                <p>Specialized agents work together to create your travel plan.</p>
+            </div>
+
+            <div class="workflow-grid">
+
+                <div class="workflow-card">
+                    <div class="workflow-number">01</div>
+                    <div class="workflow-icon">✈</div>
+                    <h3>Flight Discovery</h3>
+                    <p>Search flight information for your journey.</p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">02</div>
+                    <div class="workflow-icon">⌂</div>
+                    <h3>Hotel Research</h3>
+                    <p>Discover accommodation options at your destination.</p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">03</div>
+                    <div class="workflow-icon">✧</div>
+                    <h3>Itinerary Creation</h3>
+                    <p>Build a personalized day-by-day travel itinerary.</p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">04</div>
+                    <div class="workflow-icon">◎</div>
+                    <h3>Final Travel Plan</h3>
+                    <p>Bring everything together into one organized response.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS SECTION -->
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="result-heading">
+
+                <div>
+                    <span class="section-eyebrow">YOUR JOURNEY IS READY</span>
+                    <h2>Your personalized travel plan</h2>
+                    <p id="threadInfo">Trip reference: -</p>
+                </div>
+
+                <div class="result-actions">
+
+                    <button class="copy-btn" onclick="copyResult()">
+                        Copy Plan
+                    </button>
+
+                    <button class="download-btn" onclick="downloadPDF()">
+                        ↓ Download PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="pdfContent" class="pdf-content">
+
+                <div class="pdf-brand">
+                    <span>✦</span> TripWeaver AI
+                </div>
+
+                <div id="resultBox" class="result-box"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERROR MESSAGE -->
+        <section id="errorBox" class="error-box hidden"></section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <a href="/" class="brand footer-brand">
+                <span class="brand-icon">✦</span>
+                <span>TripWeaver<span class="brand-highlight"> AI</span></span>
+            </a>
+
+            <p>
+                Crafted with AI. Inspired by the world.
+            </p>
+
+            <span class="footer-tech">
+                FastAPI · LangGraph · Groq · PostgreSQL · Tavily · AviationStack
+            </span>
+
+            <span class="copyright">
+                © 2026 TripWeaver AI
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- PDF Download Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
