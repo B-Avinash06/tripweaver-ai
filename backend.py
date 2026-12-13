@@ -6,6 +6,7 @@ import uuid
 import operator
 from datetime import date, datetime, timedelta
 from typing import TypedDict, Annotated
+from psycopg_pool import ConnectionPool
 
 import certifi
 import psycopg
@@ -1044,13 +1045,21 @@ graph.add_edge("final_agent", END)
 
 DATABASE_URL = get_database_url()
 
-_conn = psycopg.connect(
-    DATABASE_URL,
-    autocommit=True,
-    row_factory=dict_row,
+db_pool = ConnectionPool(
+    conninfo=DATABASE_URL,
+    min_size=1,
+    max_size=5,
+    kwargs={
+        "autocommit": True,
+        "row_factory": dict_row,
+        "prepare_threshold": 0,
+    },
+    open=False,
 )
 
-checkpointer = PostgresSaver(_conn)
+db_pool.open(wait=True)
+
+checkpointer = PostgresSaver(db_pool)
 checkpointer.setup()
 
 travel_graph = graph.compile(checkpointer=checkpointer)
