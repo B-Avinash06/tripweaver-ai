@@ -226,3 +226,5 @@ __marimo__/
 # TripWeaver AI
 .env
 .vscode/
+
+.env.backup
